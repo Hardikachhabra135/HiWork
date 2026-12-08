@@ -91,8 +91,9 @@ Side-by-side balanced cards for **Starter** and **Growth** tiers, stretched to m
   <img src="docs/screenshots/pricing.png" alt="Pricing Section" width="90%" style="border-radius: 12px;" />
 </p>
 
-- **Starter Card (Light):** White surface with crisp ink border, INR 499 / month (`INTRO OFFER INR 1,099 / 3 MONTHS`).
-- **Growth Card (Dark):** Deep ink surface with lime highlights, INR 999 / month (`INTRO OFFER INR 2,499 / 3 MONTHS`).
+- **Student Card (Free):** Soft sage surface with crisp ink border, INR 0 / month (`FREE WITH STUDENT VERIFICATION`).
+- **Starter Card (Light):** White surface with crisp ink border, INR 299 / month (`INTRO OFFER INR 1,099 / 3 MONTHS`).
+- **Growth Card (Dark):** Deep ink surface with lime highlights, INR 699 / month (`INTRO OFFER INR 2,499 / 3 MONTHS`).
 
 ---
 
