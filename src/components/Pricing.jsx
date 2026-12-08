@@ -2,21 +2,59 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import './Pricing.css';
 
-const STARTER_FEATURES = [
-  'Relevant job recommendations',
-  'Up to 5 recommendations each week',
-  '1 tailored CV each week, when required details are provided',
-  'Job-search setup',
-  'Email support and monthly reminders',
-];
-
-const GROWTH_FEATURES = [
-  'Up to 10 recommendations each week',
-  'Tailored CV support within agreed limits',
-  '1 tailored cover letter in the initial package',
-  'Resume review',
-  'Skill gap',
-  'WhatsApp and reminder',
+const PLANS = [
+  {
+    id: 'free',
+    label: 'STUDENT',
+    price: 'INR 0',
+    period: '/ month',
+    badge: 'FREE WITH STUDENT VERIFICATION',
+    features: [
+      'Up to 3 relevant job recommendations each week',
+      'Job-search setup',
+      'Email support',
+    ],
+    buttonText: 'Get started free',
+    cardClass: 'pricing-card--free',
+    buttonClass: 'btn-dark',
+  },
+  {
+    id: 'starter',
+    label: 'Starter',
+    price: 'INR 299',
+    period: '/ month',
+    badge: 'INTRO OFFER INR 1,099 / 3 MONTHS',
+    features: [
+      'Relevant job recommendations',
+      'Up to 6 recommendations each week',
+      '1 tailored CV each week, when required details are provided',
+      'Job-search setup',
+      'Email support and monthly reminders',
+    ],
+    buttonText: 'Get started',
+    cardClass: 'pricing-card--light',
+    buttonClass: 'btn-dark',
+  },
+  {
+    id: 'growth',
+    label: 'Growth',
+    price: 'INR 699',
+    period: '/ month',
+    badge: 'INTRO OFFER INR 2,499 / 3 MONTHS',
+    everythingPrefix: 'Everything in Starter, plus:',
+    features: [
+      'Up to 10 recommendations each week',
+      'Tailored CV support within agreed limits',
+      '1 tailored cover letter in the initial package',
+      'Resume review',
+      'Skill gap',
+      'WhatsApp and reminder',
+    ],
+    buttonText: 'Get started',
+    cardClass: 'pricing-card--dark',
+    buttonClass: 'btn-lime',
+    dark: true,
+  },
 ];
 
 const cardVariants = {
@@ -58,70 +96,48 @@ export default function Pricing() {
 
         {/* Cards */}
         <div className="pricing-grid">
-          {/* Starter */}
-          <motion.div
-            className="pricing-card pricing-card--light"
-            custom={0}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            variants={cardVariants}
-          >
-            <span className="pricing-label">Starter</span>
-            <div className="pricing-price">
-              <span className="pricing-amount">INR 499</span>
-              <span className="pricing-period">/ month</span>
-            </div>
-            <span className="pricing-badge">INTRO OFFER INR 1,099 / 3 MONTHS</span>
-
-            <div className="pricing-features-wrap">
-              <BulletList items={STARTER_FEATURES} />
-            </div>
-
-            <a
-              href="#contact"
-              className="btn btn-dark pricing-cta"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
+          {PLANS.map((plan, idx) => (
+            <motion.div
+              key={plan.id}
+              className={`pricing-card ${plan.cardClass}`}
+              custom={idx}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-60px' }}
+              variants={cardVariants}
             >
-              Get started
-            </a>
-          </motion.div>
+              <span className={`pricing-label${plan.dark ? ' pricing-label--lime' : ''}`}>
+                {plan.label}
+              </span>
+              <div className="pricing-price">
+                <span className="pricing-amount">{plan.price}</span>
+                <span className={`pricing-period${plan.dark ? ' pricing-period--light' : ''}`}>
+                  {plan.period}
+                </span>
+              </div>
+              <span className={`pricing-badge${plan.dark ? ' pricing-badge--outline' : ''}`}>
+                {plan.badge}
+              </span>
 
-          {/* Growth */}
-          <motion.div
-            className="pricing-card pricing-card--dark"
-            custom={1}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            variants={cardVariants}
-          >
-            <span className="pricing-label pricing-label--lime">Growth</span>
-            <div className="pricing-price">
-              <span className="pricing-amount">INR 999</span>
-              <span className="pricing-period pricing-period--light">/ month</span>
-            </div>
-            <span className="pricing-badge pricing-badge--outline">INTRO OFFER INR 2,499 / 3 MONTHS</span>
+              <div className="pricing-features-wrap">
+                {plan.everythingPrefix && (
+                  <p className="pricing-everything">{plan.everythingPrefix}</p>
+                )}
+                <BulletList dark={Boolean(plan.dark)} items={plan.features} />
+              </div>
 
-            <div className="pricing-features-wrap">
-              <p className="pricing-everything">Everything in Starter, plus:</p>
-              <BulletList dark items={GROWTH_FEATURES} />
-            </div>
-
-            <a
-              href="#contact"
-              className="btn btn-lime pricing-cta"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Get started
-            </a>
-          </motion.div>
+              <a
+                href="#contact"
+                className={`btn ${plan.buttonClass} pricing-cta`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                {plan.buttonText}
+              </a>
+            </motion.div>
+          ))}
         </div>
 
         {/* Disclaimer */}

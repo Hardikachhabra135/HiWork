@@ -6,10 +6,10 @@ const FEATURES = [
   {
     name: 'Recommendations',
     starter: {
-      value: '5',
+      value: '6',
       caption: 'per week',
       included: true,
-      meter: 50,
+      meter: 60,
     },
     growth: {
       value: 'Up to 10',
@@ -248,7 +248,7 @@ export default function Compare() {
               {/* Readout Footer */}
               <div className="compare-readout-footer">
                 <div className="compare-footer-pricing">
-                  Starter ₹499/month · Growth ₹999/month
+                  Starter ₹299/month · Growth ₹699/month
                 </div>
                 <p className="compare-footer-note">
                   Both plans include job-search setup, email support and a 3-month minimum commitment.
